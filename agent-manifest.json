@@ -1,0 +1,78 @@
+{
+  "brand": "Snipe Shot Studio Assistant",
+  "networks": [
+    {
+      "name": "snipe_shot_studio",
+      "front_man": "studio_concierge",
+      "hocon": "./snipe_shot_studio.network.json",
+      "description": "Ask the studio what it makes, what a video costs and when it can be delivered, then send a brief.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "What does a single video cost and how fast can you deliver it?",
+        "Price the monthly pack for delivery on 2026-12-20",
+        "My name is Sara, sara@example.com, I need a 30 second video for my bakery in Cairo in Arabic, single package, delivery 2026-12-15",
+        "Can you run my Facebook ads and write the copy in French?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "agentic-web-agent-mcp/v1",
+    "network": "snipe_shot_studio",
+    "front_man": "studio_concierge",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1d4ed8"
+  },
+  "linking": {
+    "protocol": "agentic-web-link/v1",
+    "exports": [
+      {
+        "network": "snipe_shot_studio",
+        "front_man": "studio_concierge",
+        "aliases": [
+          "snipe_shot_studio",
+          "studio_concierge"
+        ],
+        "url": "snipe_shot_studio"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_studio_state",
+      "select_service",
+      "estimate_quote",
+      "submit_brief"
+    ]
+  }
+}

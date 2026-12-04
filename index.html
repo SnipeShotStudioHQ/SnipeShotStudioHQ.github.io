@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snipe Shot Studio - short-form video, produced in two days</title>
+<meta name="description" content="Snipe Shot Studio makes 30 to 60 second vertical videos: script, voiceover, captions and edit, delivered in two days with one free revision.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="assistant.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="#top">
+    <span class="brand-mark" aria-hidden="true">S</span>
+    <span class="brand-name">Snipe Shot Studio</span>
+  </a>
+  <nav class="site-nav">
+    <a href="#services">Services</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#work">Work</a>
+    <a href="#brief">Start a brief</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <h1>Short vertical video, produced in two days.</h1>
+    <p class="lede">We script, voice, caption and edit 30 to 60 second videos for pages, channels and small brands. Arabic for Egyptian and Gulf audiences, English for the US and Europe. One free revision on every order.</p>
+    <div class="hero-actions">
+      <a class="button primary" href="#brief">Start a brief</a>
+      <a class="button" href="#pricing">See pricing</a>
+    </div>
+    <ul class="facts">
+      <li><strong>2 days</strong> standard delivery</li>
+      <li><strong>9:16</strong> vertical, captioned</li>
+      <li><strong>1 revision</strong> included</li>
+    </ul>
+  </section>
+
+  <section id="services" class="panel">
+    <h2>What we make</h2>
+    <div class="cards">
+      <article class="card">
+        <h3>Product and offer videos</h3>
+        <p>One product or offer per video, hook in the first two seconds, captions that read on mute.</p>
+      </article>
+      <article class="card">
+        <h3>Explainer shorts</h3>
+        <p>A single idea explained in 30 to 60 seconds with a script built around one claim and one example.</p>
+      </article>
+      <article class="card">
+        <h3>Repurposed episodes</h3>
+        <p>We cut an existing long video or podcast into vertical clips with new captions and a clean hook.</p>
+      </article>
+    </div>
+    <p class="note">We do not run ad accounts, write in languages other than Arabic and English, or produce content with music that carries lyrics, religious material, or anything that would put a client page at risk.</p>
+  </section>
+
+  <section id="pricing" class="panel">
+    <h2>Pricing</h2>
+    <table class="pricing" id="price-table">
+      <thead><tr><th>Package</th><th>What you get</th><th>Price</th></tr></thead>
+      <tbody>
+        <tr data-service="trial"><td>Trial video</td><td>One 30 second video, one revision</td><td>$10</td></tr>
+        <tr data-service="single"><td>Single video</td><td>One 30 to 60 second video, one revision</td><td>$18</td></tr>
+        <tr data-service="monthly"><td>Monthly pack</td><td>Eight videos a month, one revision each</td><td>$120</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Prices are in US dollars. Egyptian clients are quoted in EGP on request.</p>
+  </section>
+
+  <section id="work" class="panel">
+    <h2>Work</h2>
+    <p>Our own channels double as the portfolio. They are produced end to end by the studio: script, voice, edit, captions.</p>
+    <ul class="links">
+      <li><a href="https://www.youtube.com/@SnipeShotAr" rel="noopener">Snipe Shot on YouTube</a> - Arabic shorts on money, animals and film recaps</li>
+      <li><a href="https://www.tiktok.com/@snipeshot_ar" rel="noopener">Snipe Shot on TikTok</a> - the same lines, cut for TikTok</li>
+      <li><a href="https://www.instagram.com/snipe_shot.ar" rel="noopener">Snipe Shot on Instagram</a> - studio reels</li>
+    </ul>
+  </section>
+
+  <section id="brief" class="panel">
+    <h2>Start a brief</h2>
+    <p>Tell us what the video is for. The studio answers with a quote and a delivery date before anything is charged.</p>
+    <form id="brief-form" novalidate>
+      <div class="field">
+        <label for="brief-name">Your name</label>
+        <input id="brief-name" name="name" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="brief-email">Email</label>
+        <input id="brief-email" name="email" type="email" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="brief-service">Package</label>
+        <select id="brief-service" name="service">
+          <option value="trial">Trial video - $10</option>
+          <option value="single">Single video - $18</option>
+          <option value="monthly">Monthly pack - $120</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="brief-goal">What is the video for?</label>
+        <textarea id="brief-goal" name="goal" rows="4" required></textarea>
+      </div>
+      <div class="field">
+        <label for="brief-language">Language</label>
+        <select id="brief-language" name="language">
+          <option value="ar-eg">Arabic (Egyptian)</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="brief-deadline">Delivery date</label>
+        <input id="brief-deadline" name="deadline" type="date">
+      </div>
+      <div class="form-actions">
+        <button class="button primary" type="submit">Submit brief</button>
+        <button class="button" type="button" id="brief-estimate">Estimate the quote</button>
+      </div>
+      <p class="form-status" id="brief-status" role="status"></p>
+    </form>
+    <div class="receipt" id="brief-receipt" hidden>
+      <h3>Brief received</h3>
+      <p id="brief-receipt-line"></p>
+    </div>
+  </section>
+
+<section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask Snipe Shot Studio</h2>
+    <p>Ask about what the studio makes, what a package costs, when it can deliver, or send a brief without filling the form yourself.</p>
+    <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+    <p id="assistant-status" role="status">Connecting the assistant... If this message stays, the assistant could not load. You can still use the page directly.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>Snipe Shot Studio. Videos are produced by the studio, not by a marketplace.</p>
+  <p><a href="#top">Back to top</a></p>
+</footer>
+
+<script type="module" src="site.js"></script>
+</body>
+</html>

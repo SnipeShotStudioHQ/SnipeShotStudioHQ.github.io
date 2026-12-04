@@ -1,0 +1,18 @@
+{
+  "protocol": "agentic-web-link/v1",
+  "exports": [
+    {
+      "network": "snipe_shot_studio",
+      "front_man": "studio_concierge",
+      "aliases": [
+        "snipe_shot_studio",
+        "studio_concierge"
+      ],
+      "url": "snipe_shot_studio"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

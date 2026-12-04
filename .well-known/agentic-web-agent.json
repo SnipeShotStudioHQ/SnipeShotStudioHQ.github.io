@@ -1,0 +1,7 @@
+{
+  "protocol": "agentic-web-agent-mcp/v1",
+  "network": "snipe_shot_studio",
+  "front_man": "studio_concierge",
+  "available": false,
+  "reason": "This is a static bundle; a public MCP facade requires an application host."
+}

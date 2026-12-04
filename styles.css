@@ -1,0 +1,114 @@
+:root {
+  --ink: #0f172a;
+  --muted: #475569;
+  --line: #e2e8f0;
+  --bg: #ffffff;
+  --soft: #f8fafc;
+  --primary: #1d4ed8;
+  --accent: #0b3ea8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.55;
+}
+
+a { color: var(--primary); }
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem clamp(1rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(6px);
+}
+
+.brand { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; color: var(--ink); font-weight: 700; }
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem; height: 2rem;
+  border-radius: 0.5rem;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 800;
+}
+.site-nav { display: flex; gap: 1rem; flex-wrap: wrap; }
+.site-nav a { text-decoration: none; color: var(--muted); font-size: 0.95rem; }
+.site-nav a:hover { color: var(--ink); }
+
+main { max-width: 62rem; margin: 0 auto; padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 4vw, 2rem) 4rem; }
+
+.hero { padding: 2rem 0 1rem; }
+.hero h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); line-height: 1.15; margin: 0 0 1rem; letter-spacing: -0.02em; }
+.lede { font-size: 1.05rem; color: var(--muted); max-width: 42rem; margin: 0 0 1.5rem; }
+
+.hero-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+
+.button {
+  display: inline-block;
+  padding: 0.65rem 1.1rem;
+  border-radius: 0.6rem;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.button.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+.button.primary:hover { background: var(--accent); }
+
+.facts { display: flex; gap: 1.5rem; flex-wrap: wrap; list-style: none; padding: 0; margin: 0; color: var(--muted); }
+.facts strong { color: var(--ink); }
+
+.panel { border-top: 1px solid var(--line); padding: 2rem 0; }
+.panel h2 { font-size: 1.35rem; margin: 0 0 1rem; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; }
+.card { border: 1px solid var(--line); border-radius: 0.8rem; padding: 1rem; background: var(--soft); }
+.card h3 { margin: 0 0 0.5rem; font-size: 1rem; }
+.card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+.note { color: var(--muted); font-size: 0.9rem; }
+
+table.pricing { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+table.pricing th, table.pricing td { text-align: left; padding: 0.6rem 0.5rem; border-bottom: 1px solid var(--line); }
+table.pricing th { color: var(--muted); font-weight: 600; }
+table.pricing tr.is-selected { background: #eff6ff; }
+
+.links { padding-left: 1.1rem; }
+.links li { margin-bottom: 0.4rem; }
+
+#brief-form { display: grid; gap: 0.9rem; max-width: 34rem; }
+.field { display: grid; gap: 0.3rem; }
+.field label { font-size: 0.9rem; font-weight: 600; }
+.field input, .field select, .field textarea {
+  font: inherit;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: #fff;
+  color: var(--ink);
+}
+.field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
+.form-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.form-status { min-height: 1.4rem; font-size: 0.9rem; color: var(--muted); margin: 0; }
+.form-status.error { color: #b91c1c; }
+
+.receipt { border: 1px solid #bbf7d0; background: #f0fdf4; border-radius: 0.8rem; padding: 1rem; margin-top: 1rem; }
+.receipt h3 { margin: 0 0 0.4rem; font-size: 1rem; }
+.receipt p { margin: 0; font-size: 0.95rem; }
+
+.site-footer { border-top: 1px solid var(--line); padding: 1.5rem clamp(1rem, 4vw, 3rem); color: var(--muted); font-size: 0.9rem; }
