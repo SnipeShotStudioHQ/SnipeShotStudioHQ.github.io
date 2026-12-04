@@ -2,7 +2,7 @@
 
 export const SERVICES = {
   trial: { id: "trial", label: "Trial video", price: 10, videos: 1, language: "any" },
-  single: { id: "single", label: "Single video", price: 18, videos: 1, language: "any" },
+  single: { id: "single", label: "Single video", price: 25, videos: 1, language: "any" },
   monthly: { id: "monthly", label: "Monthly pack", price: 120, videos: 8, language: "any" },
 };
 

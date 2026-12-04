@@ -36,7 +36,7 @@ test("a package can be selected, and an unknown one is refused", () => {
 test("a quote needs a date the studio can hit", () => {
   const good = App.page.estimateQuote({ service: "single", deadline: state.delivery.earliest_delivery });
   assert.equal(good.ok, true);
-  assert.equal(good.price_usd, 18);
+  assert.equal(good.price_usd, 25);
   const tooSoon = App.page.estimateQuote({ service: "single", deadline: "2020-01-01" });
   assert.equal(tooSoon.ok, false);
   const tooFar = App.page.estimateQuote({ service: "single", deadline: "2030-01-01" });
@@ -63,7 +63,7 @@ test("a complete brief returns a reference code and the quote", () => {
   });
   assert.equal(result.ok, true);
   assert.match(result.reference, /^SS-\d{3}$/);
-  assert.equal(result.price_usd, 18);
+  assert.equal(result.price_usd, 25);
   assert.equal(result.delivery_date, state.delivery.earliest_delivery);
   assert.equal(App.page.getStudioState().brief_drafts, 1);
 });
