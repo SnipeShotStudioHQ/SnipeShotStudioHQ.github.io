@@ -44,16 +44,16 @@ test("a quote needs a date the studio can hit", () => {
 });
 
 test("a brief with a bad email or a thin goal is refused and changes nothing", () => {
-  const before = App.page.getStudioState().briefs_received;
-  const badEmail = App.page.submitBrief({ name: "Sara", email: "sara@", goal: "A video for my bakery in Cairo" });
+  const before = App.page.getStudioState().brief_drafts;
+  const badEmail = App.page.saveBriefDraft({ name: "Sara", email: "sara@", goal: "A video for my bakery in Cairo" });
   assert.equal(badEmail.ok, false);
-  const thinGoal = App.page.submitBrief({ name: "Sara", email: "sara@example.com", goal: "video" });
+  const thinGoal = App.page.saveBriefDraft({ name: "Sara", email: "sara@example.com", goal: "video" });
   assert.equal(thinGoal.ok, false);
-  assert.equal(App.page.getStudioState().briefs_received, before);
+  assert.equal(App.page.getStudioState().brief_drafts, before);
 });
 
 test("a complete brief returns a reference code and the quote", () => {
-  const result = App.page.submitBrief({
+  const result = App.page.saveBriefDraft({
     name: "Sara",
     email: "sara@example.com",
     goal: "A 30 second video for my bakery in Cairo, showing the morning bread",
@@ -65,11 +65,11 @@ test("a complete brief returns a reference code and the quote", () => {
   assert.match(result.reference, /^SS-\d{3}$/);
   assert.equal(result.price_usd, 18);
   assert.equal(result.delivery_date, state.delivery.earliest_delivery);
-  assert.equal(App.page.getStudioState().briefs_received, 1);
+  assert.equal(App.page.getStudioState().brief_drafts, 1);
 });
 
 test("a brief in another language is refused", () => {
-  const result = App.page.submitBrief({
+  const result = App.page.saveBriefDraft({
     name: "Sara",
     email: "sara@example.com",
     goal: "A 30 second video for my bakery in Cairo",

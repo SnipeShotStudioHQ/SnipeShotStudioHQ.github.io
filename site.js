@@ -18,7 +18,7 @@ export class AssistantMount {
   /**
    * The first chat message once the visitor has a key: what the assistant can do here.
    */
-  static GREETING = "I can explain what the studio makes, price a package for a delivery date, and send a brief so the studio replies with an invoice and a shot list.";
+  static GREETING = "I can explain what the studio makes, price a package for a delivery date, and prepare a local brief draft as a draft in this tab only; nothing is sent to the studio.";
 
   /**
    * The confirmation dialog's words for each irreversible action. Name each button after
@@ -26,11 +26,11 @@ export class AssistantMount {
    * leave this empty.
    */
   static DIALOGS = {
-    submit_brief: {
-      title: "Send this brief to the studio?",
-      sentence: "The studio gets the brief below and replies to that email with an invoice and a shot list. Nothing is charged here.",
-      confirm: "Send the brief",
-      decline: "Don't send it",
+    save_brief_draft: {
+      title: "Save this draft in this tab?",
+      sentence: "This saves a temporary draft in this browser tab only. Nothing is sent or charged. Copy the draft before closing the page.",
+      confirm: "Save local draft",
+      decline: "Don't save it",
     },
   };
 
@@ -205,7 +205,7 @@ export class AssistantMount {
    * :return: Details by label, {refusal: reason}, or {} when the action has none.
    */
   static reviewDetails(action, args) {
-    if (action === "submit_brief") {
+    if (action === "save_brief_draft") {
       const quote = App.page.estimateQuote({ service: args.service, deadline: args.deadline });
       if (!quote.ok) {
         return { refusal: quote.reason };

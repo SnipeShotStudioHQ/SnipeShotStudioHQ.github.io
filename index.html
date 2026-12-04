@@ -24,6 +24,7 @@
 </header>
 
 <main id="top">
+<p class="demo-notice"><strong>Studio Brief Lab, competition prototype.</strong> Estimates are illustrative. No order, delivery date or message is sent or accepted on this page.</p>
   <section class="hero">
     <h1>Short vertical video, produced in two days.</h1>
     <p class="lede">We script, voice, caption and edit 30 to 60 second videos for pages, channels and small brands. Arabic for Egyptian and Gulf audiences, English for the US and Europe. One free revision on every order.</p>
@@ -82,7 +83,7 @@
 
   <section id="brief" class="panel">
     <h2>Start a brief</h2>
-    <p>Tell us what the video is for. The studio answers with a quote and a delivery date before anything is charged.</p>
+    <p>Prepare a brief locally. This demo does not send messages, place orders or reserve delivery dates. Copy your draft before closing the tab.</p>
     <form id="brief-form" novalidate>
       <div class="field">
         <label for="brief-name">Your name</label>
@@ -116,20 +117,20 @@
         <input id="brief-deadline" name="deadline" type="date">
       </div>
       <div class="form-actions">
-        <button class="button primary" type="submit">Submit brief</button>
+        <button class="button primary" type="submit">Save local draft</button>
         <button class="button" type="button" id="brief-estimate">Estimate the quote</button>
       </div>
       <p class="form-status" id="brief-status" role="status"></p>
     </form>
     <div class="receipt" id="brief-receipt" hidden>
-      <h3>Brief received</h3>
-      <p id="brief-receipt-line"></p>
+      <h3>Local draft saved</h3>
+      <pre id="brief-receipt-line" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>
     </div>
   </section>
 
 <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
     <h2 id="assistant-heading">Ask Snipe Shot Studio</h2>
-    <p>Ask about what the studio makes, what a package costs, when it can deliver, or send a brief without filling the form yourself.</p>
+    <p>Ask about what the studio makes, what a package costs, when it can deliver, or prepare a local brief draft without filling the form yourself.</p>
     <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
     <p id="assistant-status" role="status">Connecting the assistant... If this message stays, the assistant could not load. You can still use the page directly.</p>
     <div id="agent-app">

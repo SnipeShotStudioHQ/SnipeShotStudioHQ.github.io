@@ -110,10 +110,10 @@ export const App = {
           "Languages other than Arabic and English",
           "Running ad accounts or media buying",
           "Music with lyrics, religious content, or anything that would put a client page at risk",
-          "Payment on this page: the studio sends an invoice after it accepts a brief",
+          "No payment, messages, orders or reservations on this demo. Brief drafts stay in this tab only.",
         ],
         selected_service: state.selectedService,
-        briefs_received: state.briefs.length,
+        brief_drafts: state.briefs.length,
       };
     },
 
@@ -123,6 +123,10 @@ export const App = {
         return { ok: false, reason: "Pick one of the packages: trial, single or monthly." };
       }
       state.selectedService = serviceId;
+      if (typeof document !== "undefined") {
+        const select = document.getElementById("brief-service");
+        if (select) select.value = serviceId;
+      }
       return { ok: true, selected_service: serviceId, label: SERVICES[serviceId].label, price_usd: SERVICES[serviceId].price };
     },
 
@@ -138,11 +142,11 @@ export const App = {
         price_usd: service.price,
         videos: service.videos,
         delivery_date: deadlineCheck.deadline,
-        note: "The studio confirms the quote and sends an invoice before any work starts.",
+        note: "Illustrative estimate, not an accepted order or reserved delivery date.",
       };
     },
 
-    submitBrief(input = {}) {
+    saveBriefDraft(input = {}) {
       const checked = checkBrief(input);
       if (!checked.ok) return checked;
       const { brief } = checked;
@@ -157,18 +161,19 @@ export const App = {
         price_usd: SERVICES[brief.serviceId].price,
         delivery_date: brief.deadline,
         email: brief.email,
-        note: "The studio replies to that email with the invoice and the shot list before any work starts.",
+        draft: { ...brief },
+        note: "Draft saved in this tab only. Nothing was sent to the studio. Copy it before closing or refreshing this page.",
       };
     },
   },
 };
 
 // Page wiring: the form and the assistant call the same methods.
-const form = document.getElementById("brief-form");
-const status = document.getElementById("brief-status");
-const receipt = document.getElementById("brief-receipt");
-const receiptLine = document.getElementById("brief-receipt-line");
-const serviceSelect = document.getElementById("brief-service");
+const form = typeof document === "undefined" ? null : document.getElementById("brief-form");
+const status = typeof document === "undefined" ? null : document.getElementById("brief-status");
+const receipt = typeof document === "undefined" ? null : document.getElementById("brief-receipt");
+const receiptLine = typeof document === "undefined" ? null : document.getElementById("brief-receipt-line");
+const serviceSelect = typeof document === "undefined" ? null : document.getElementById("brief-service");
 
 function readForm() {
   return {
@@ -193,7 +198,7 @@ if (serviceSelect) {
   });
 }
 
-const estimateButton = document.getElementById("brief-estimate");
+const estimateButton = typeof document === "undefined" ? null : document.getElementById("brief-estimate");
 if (estimateButton) {
   estimateButton.addEventListener("click", () => {
     const result = App.page.estimateQuote(readForm());
@@ -204,15 +209,24 @@ if (estimateButton) {
 if (form) {
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    const result = App.page.submitBrief(readForm());
+    const result = App.page.saveBriefDraft(readForm());
     if (!result.ok) {
       setStatus(result.reason, true);
       if (receipt) receipt.hidden = true;
       return;
     }
-    setStatus("Brief received.", false);
+    setStatus("Local draft saved.", false);
     if (receipt && receiptLine) {
-      receiptLine.textContent = `${result.reference}: ${result.service} at $${result.price_usd}, delivery ${result.delivery_date}. The studio replies to ${result.email}.`;
+      receiptLine.textContent = `${result.reference}: LOCAL DRAFT ONLY
+Name: ${result.draft.name}
+Email: ${result.draft.email}
+Package: ${result.service}
+Estimate: $${result.price_usd}
+Requested date: ${result.delivery_date}
+Language: ${result.draft.language}
+Goal: ${result.draft.goal}
+
+Nothing was sent. Copy this draft before closing the page.`;
       receipt.hidden = false;
     }
     form.reset();

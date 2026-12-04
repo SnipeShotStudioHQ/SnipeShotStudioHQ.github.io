@@ -8,7 +8,7 @@ class SiteActions {
     actions.register(SiteActions.readStateAction());
     actions.register(SiteActions.selectServiceAction());
     actions.register(SiteActions.estimateQuoteAction());
-    actions.register(SiteActions.submitBriefAction());
+    actions.register(SiteActions.saveBriefDraftAction());
   }
 
   static readStateAction() {
@@ -85,11 +85,11 @@ class SiteActions {
     return App.page.estimateQuote(args);
   }
 
-  static submitBriefAction() {
+  static saveBriefDraftAction() {
     return {
-      name: "submit_brief",
+      name: "save_brief_draft",
       description:
-        "Send a brief to the studio. Collect the visitor's name, email, what the video is for, the language and the package first, and call website_get_studio_state in the same turn before this. The browser asks the visitor to confirm. The studio replies to that email with an invoice; nothing is charged on this page.",
+        "Prepare a local brief draft to the studio. Collect the visitor's name, email, what the video is for, the language and the package first, and call website_get_studio_state in the same turn before this. The browser asks the visitor to confirm. Nothing is transmitted or charged. Tell the visitor to copy the draft before closing the tab.",
       effect: "irreversible",
       inputSchema: {
         type: "object",
@@ -130,12 +130,12 @@ class SiteActions {
           },
         },
       },
-      execute: SiteActions.submitBrief,
+      execute: SiteActions.saveBriefDraft,
     };
   }
 
-  static submitBrief(args) {
-    return App.page.submitBrief(args);
+  static saveBriefDraft(args) {
+    return App.page.saveBriefDraft(args);
   }
 }
 

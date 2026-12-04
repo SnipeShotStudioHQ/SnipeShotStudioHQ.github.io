@@ -5,7 +5,7 @@
       "name": "snipe_shot_studio",
       "front_man": "studio_concierge",
       "hocon": "./snipe_shot_studio.network.json",
-      "description": "Ask the studio what it makes, what a video costs and when it can be delivered, then send a brief.",
+      "description": "Ask the studio what it makes, what a video costs and when it can be delivered, then prepare a local brief draft.",
       "tags": [
         "agentified-website"
       ],
@@ -72,7 +72,7 @@
       "get_studio_state",
       "select_service",
       "estimate_quote",
-      "submit_brief"
+      "save_brief_draft"
     ]
   }
 }
